@@ -5,6 +5,8 @@ import { defineSiteConfig, type Imagen } from "@andrei-leads/core";
 
 // Fotos de su ficha de Google Maps (permiso: regla de ysst, 10-dic).
 const f = (src: string, alt: string): Imagen => ({ src: `/fotos/${src}`, alt, origen: "ficha-google" });
+// Fotos de su Instagram @jsg_carpintero, enviadas por ysst (10-dic).
+const c = (src: string, alt: string): Imagen => ({ src: `/fotos/${src}`, alt, origen: "cliente" });
 
 export default defineSiteConfig({
   negocio: {
@@ -12,7 +14,8 @@ export default defineSiteConfig({
     nombreLegal: "JSG Carpintero", // PROVISIONAL: nombre fiscal real
     nif: "B00000000", // PROVISIONAL (oculto en el pie)
     sector: "Carpintería",
-    descripcionCorta: "Carpintero en Fuenlabrada: puertas de interior, armarios empotrados, vestidores y paneles de madera, con instalación limpia y ajustes perfectos.",
+    logo: { src: "/fotos/logo.png", alt: "Logotipo de JSG Carpintero", origen: "cliente" },
+    descripcionCorta: "Carpintero en Fuenlabrada: puertas de interior, armarios, vestidores, sillas de cuerda y piezas torneadas, con instalación limpia y ajustes perfectos.",
     tipoSchema: ["HomeAndConstructionBusiness"],
   },
   contacto: {
@@ -59,14 +62,28 @@ export default defineSiteConfig({
       ],
     },
     {
-      titulo: "Montaje de cocinas",
-      slug: "montaje-de-cocinas",
-      descripcion: "Montaje de muebles de cocina en tu casa.",
+      titulo: "Sillas y asientos de cuerda",
+      slug: "sillas-y-asientos-de-cuerda",
+      descripcion: "Asientos de cuerda tejidos a mano para sillas nuevas y antiguas.",
+      imagenes: [
+        c("silla-tallada-cuerda.jpg", "Silla de madera tallada con el asiento de cuerda nuevo"),
+        c("silla-haya-cuerda.jpg", "Silla de haya con asiento de cuerda tejido"),
+      ],
     },
     {
-      titulo: "Suelos de vinilo y rodapiés",
-      slug: "suelos-de-vinilo-y-rodapies",
-      descripcion: "Colocación de suelo de vinilo y de su rodapié.",
+      titulo: "Torneado y piezas a mano",
+      slug: "torneado-y-piezas-a-mano",
+      descripcion: "Piezas torneadas en madera, como peonzas, y mangos nuevos para herramientas.",
+      imagenes: [
+        c("peonzas-torneadas.jpg", "Seis peonzas de madera torneadas"),
+        c("piezas-torneadas.jpg", "Piezas torneadas en maderas distintas"),
+        c("hacha-mango-nogal.jpg", "Hacha con mango nuevo de madera"),
+      ],
+    },
+    {
+      titulo: "Cocinas, suelos de vinilo y rodapiés",
+      slug: "cocinas-suelos-y-rodapies",
+      descripcion: "Montaje de muebles de cocina y colocación de suelo de vinilo con su rodapié.",
     },
   ],
   // Obras: agrupadas por lo que se ve en las fotos de su ficha; sin pueblo ni año (no constan).
@@ -131,6 +148,30 @@ export default defineSiteConfig({
         f("armario-correderas-blanco.jpg", "Armario blanco de puertas correderas con perfil de aluminio"),
       ],
     },
+    {
+      titulo: "Silla tallada con asiento de cuerda",
+      slug: "silla-tallada-asiento-cuerda",
+      servicio: "sillas-y-asientos-de-cuerda",
+      descripcion: "Silla de madera con respaldo tallado y balaustres torneados, con el asiento de cuerda tejido de nuevo.",
+      imagenes: [c("silla-tallada-cuerda.jpg", "Silla de madera tallada con el asiento de cuerda nuevo")],
+    },
+    {
+      titulo: "Silla de haya con asiento de cuerda",
+      slug: "silla-haya-asiento-cuerda",
+      servicio: "sillas-y-asientos-de-cuerda",
+      descripcion: "Silla de haya en crudo con el asiento de cuerda a medio tejer.",
+      imagenes: [c("silla-haya-cuerda.jpg", "Silla de haya con asiento de cuerda tejido")],
+    },
+    {
+      titulo: "Peonzas torneadas",
+      slug: "peonzas-torneadas",
+      servicio: "torneado-y-piezas-a-mano",
+      descripcion: "Peonzas torneadas a mano en maderas distintas.",
+      imagenes: [
+        c("peonzas-torneadas.jpg", "Seis peonzas de madera torneadas"),
+        c("peonzas-en-la-mano.jpg", "Dos peonzas recién torneadas en la mano"),
+      ],
+    },
   ],
   valoracion: { media: 5, total: 4 },
   resenas: [
@@ -162,10 +203,21 @@ export default defineSiteConfig({
   ],
   empresa: {
     historia: [],
-    imagenes: [f("bisagra-oculta.jpg", "Bisagra oculta en el canto de una puerta de madera")],
+    imagenes: [
+      c("compas-de-carpintero.jpg", "Compás de carpintero antiguo de madera"),
+      c("hachas-mangos.jpg", "Tres hachas con mangos de madera"),
+    ],
     equipo: [],
   },
-  imagenesHero: [f("pasillo-armario-roble.jpg", "Pasillo con armario de roble y puertas de interior a juego")],
+  imagenesHero: [c("banco-soporte-tallando.jpg", "Pieza de madera a medio tallar sobre el banco, con virutas y un martillo")],
+  galeria: [
+    { ...c("banco-soporte-piedra.jpg", "Soporte de madera para piedra de afilar sobre el banco"), titulo: "Soporte para piedra de afilar" },
+    { ...c("maza-de-tallista.jpg", "Maza de tallista con mango de madera"), titulo: "Maza de tallista" },
+    { ...c("martillo-mango-nuevo.jpg", "Martillo con mango de madera"), titulo: "Martillo con mango nuevo" },
+    { ...c("hachuela-mango.jpg", "Hachuela con mango de madera veteada"), titulo: "Hachuela" },
+    { ...c("hacha-mango-tallado.jpg", "Hacha con mango de madera tallado a mano"), titulo: "Mango tallado a mano" },
+    { ...c("tablero-mesa.jpg", "Tablero de madera de una mesa"), titulo: "Tablero de mesa" },
+  ],
   seo: {
     titulo: "JSG Carpintero · Carpintería en Fuenlabrada",
     descripcion: "Puertas de interior, armarios empotrados y vestidores en Fuenlabrada. Instalación limpia y ajustes perfectos. Llama o escribe por WhatsApp.",
