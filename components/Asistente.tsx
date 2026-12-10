@@ -18,10 +18,6 @@ type Props = {
   icono: ReactNode;
 };
 
-const LUGARES = [
-  { v: "interior", texto: "Interior" },
-  { v: "exterior", texto: "Exterior" },
-] as const;
 const MEDIDAS = [
   { v: "si", texto: "Sí, las tengo", frase: "Tengo las medidas." },
   { v: "aprox", texto: "Aproximadas", frase: "Tengo medidas aproximadas." },
@@ -70,7 +66,6 @@ export function Asistente({ piezas, whatsapp, mensajeGeneral, llamada, icono }: 
             opciones: piezas.map((p) => ({ v: p.slug, texto: p.titulo })),
           },
         ]),
-    { clave: "lugar" as const, titulo: "¿Va dentro o fuera?", opciones: LUGARES.map((l) => ({ v: l.v, texto: l.texto })) },
     { clave: "medidas" as const, titulo: "¿Tienes medidas?", opciones: MEDIDAS.map((m) => ({ v: m.v, texto: m.texto })) },
   ];
 
@@ -93,7 +88,6 @@ export function Asistente({ piezas, whatsapp, mensajeGeneral, llamada, icono }: 
                   );
                 })}
               </div>
-              {"nota" in g && g.nota && <p className="text-sm text-texto-suave">{g.nota}</p>}
             </div>
           ))}
         </div>

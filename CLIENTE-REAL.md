@@ -2,6 +2,14 @@
 
 Template de carpintería de madera (tipo proyecto). La web es una hoja de taller: kraft, retícula de 12 columnas, un despiece explosionado de un mueble dibujado a 1 px con las piezas A–F (los servicios), un índice lateral numerado y cada foto como una «lámina» con su pie en mono («Lám. 03 · Imagen generada con IA»). La sección estrella es el proceso del taller, con la lámina de cada paso pegajosa en escritorio.
 
+## 0. Estado de la demo JSG Carpintero (10-dic-2026)
+
+- Datos de su ficha de Google (Fuenlabrada, 626 17 44 08, L-V 8-18, 5,0 con 2 reseñas). Jesús dio permiso para usar sus fotos y datos (ysst, 10-dic).
+- **Provisionales:** `nombreLegal`, NIF `B00000000` (oculto en el pie), email `.example` (oculto en pie y contacto), WhatsApp = su móvil (confirmar), calle «Por confirmar» (oculta; el mapa usa las coordenadas de la ficha).
+- Servicios solo los que salen en sus reseñas (puertas de interior, armarios a medida). Sin `zonas`, `trabajos`, `proceso` propio (pasos de core), garantías ni historia: no constan.
+- **Fotos pendientes:** las de su Instagram @jsg_carpintero, que ysst sube a mano (la nube no puede descargarlas).
+- Textos cambiados: «Hoja 01 · Carpintería a medida», «Escríbenos o llámanos», «Así trabajamos, paso a paso.», sin la pregunta «¿Va dentro o fuera?» del asistente.
+
 **Lee esto antes de rellenar `site.config.ts` de un cliente real. Sigue también `docs/nuevo-cliente.md` de kit.** Todo se cambia en la copia de la web, nunca en `kit/templates/`.
 
 ## 1. Datos que hay que sustituir (`site.config.ts`)
