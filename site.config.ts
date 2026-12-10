@@ -1,7 +1,10 @@
 // Demo de JSG Carpintero (Jesús, Fuenlabrada) sobre «Banco de trabajo» (carpinteria-madera-3).
 // Datos de su ficha de Google (10-dic-2026). Jesús dio permiso para usar sus fotos y datos (ysst, 10-dic).
 // PROVISIONALES (ver CLIENTE-REAL.md): nombreLegal, NIF (oculto), email (oculto), calle (oculta).
-import { defineSiteConfig } from "@andrei-leads/core";
+import { defineSiteConfig, type Imagen } from "@andrei-leads/core";
+
+// Fotos de su ficha de Google Maps (permiso: regla de ysst, 10-dic).
+const f = (src: string, alt: string): Imagen => ({ src: `/fotos/${src}`, alt, origen: "ficha-google" });
 
 export default defineSiteConfig({
   negocio: {
@@ -9,7 +12,7 @@ export default defineSiteConfig({
     nombreLegal: "JSG Carpintero", // PROVISIONAL: nombre fiscal real
     nif: "B00000000", // PROVISIONAL (oculto en el pie)
     sector: "Carpintería",
-    descripcionCorta: "Carpintero en Fuenlabrada: cambio de puertas de interior y armarios a medida, con instalación limpia y ajustes perfectos.",
+    descripcionCorta: "Carpintero en Fuenlabrada: puertas de interior, armarios empotrados, vestidores y paneles de madera, con instalación limpia y ajustes perfectos.",
     tipoSchema: ["HomeAndConstructionBusiness"],
   },
   contacto: {
@@ -27,19 +30,122 @@ export default defineSiteConfig({
     {
       titulo: "Puertas de interior",
       slug: "puertas-de-interior",
-      descripcion: "Cambio de las puertas de paso de toda la casa, con instalación y ajuste de cada hoja.",
+      descripcion: "Cambio de las puertas de paso de toda la casa: lacadas en blanco, de roble o con cristales, con su instalación y ajuste.",
       incluye: ["Medición de cada hueco", "Instalación", "Ajuste de hojas y herrajes", "Limpieza al terminar"],
+      imagenes: [
+        f("puerta-roble-lisa.jpg", "Puerta de interior de roble con tapajuntas"),
+        f("puerta-blanca-lacada.jpg", "Puerta de interior lacada en blanco con rayas horizontales"),
+        f("puerta-roble-cristales.jpg", "Puerta de roble con tres cristales"),
+      ],
     },
     {
-      titulo: "Armarios a medida",
-      slug: "armarios-a-medida",
-      descripcion: "Armarios empotrados hechos a la medida del hueco, con su interior y sus puertas.",
+      titulo: "Armarios empotrados y vestidores",
+      slug: "armarios-y-vestidores",
+      descripcion: "Armarios hechos a la medida del hueco, de puertas correderas o abatibles, y vestidores completos.",
       incluye: ["Medición en casa", "Instalación", "Ajuste de puertas", "Limpieza al terminar"],
+      imagenes: [
+        f("armario-correderas-madera.jpg", "Armario empotrado de puertas correderas de madera"),
+        f("armario-empotrado-blanco.jpg", "Armario empotrado blanco de puertas correderas"),
+        f("vestidor-blanco.jpg", "Vestidor blanco con armarios hasta el techo"),
+      ],
+    },
+    {
+      titulo: "Puertas ocultas y paneles",
+      slug: "puertas-ocultas-y-paneles",
+      descripcion: "Paredes revestidas de madera con la puerta enrasada en el panel y bisagras ocultas.",
+      imagenes: [
+        f("panel-puerta-oculta.jpg", "Pared revestida de madera de suelo a techo con la puerta integrada"),
+        f("bisagra-oculta.jpg", "Bisagra oculta en el canto de una puerta de madera"),
+      ],
+    },
+    {
+      titulo: "Montaje de cocinas",
+      slug: "montaje-de-cocinas",
+      descripcion: "Montaje de muebles de cocina en tu casa.",
+    },
+    {
+      titulo: "Suelos de vinilo y rodapiés",
+      slug: "suelos-de-vinilo-y-rodapies",
+      descripcion: "Colocación de suelo de vinilo y de su rodapié.",
     },
   ],
-  trabajos: [],
-  valoracion: { media: 5, total: 2 },
+  // Obras: agrupadas por lo que se ve en las fotos de su ficha; sin pueblo ni año (no constan).
+  trabajos: [
+    {
+      titulo: "Armario de correderas en madera",
+      slug: "armario-correderas-madera",
+      servicio: "armarios-y-vestidores",
+      descripcion: "Armario empotrado de pared a pared con puertas correderas de madera y perfiles dorados.",
+      imagenes: [f("armario-correderas-madera.jpg", "Armario empotrado de puertas correderas de madera")],
+    },
+    {
+      titulo: "Pared de madera con puerta oculta",
+      slug: "pared-madera-puerta-oculta",
+      servicio: "puertas-ocultas-y-paneles",
+      descripcion: "Revestimiento de madera de suelo a techo con la puerta enrasada en el panel y bisagras ocultas.",
+      imagenes: [
+        f("panel-puerta-oculta.jpg", "Pared revestida de madera de suelo a techo"),
+        f("puerta-enrasada-panel.jpg", "Puerta de madera enrasada en la pared"),
+        f("bisagra-oculta.jpg", "Bisagra oculta en el canto de la puerta"),
+        f("panel-detalle-montaje.jpg", "Detalle del panel durante el montaje"),
+      ],
+    },
+    {
+      titulo: "Vestidor blanco",
+      slug: "vestidor-blanco",
+      servicio: "armarios-y-vestidores",
+      descripcion: "Vestidor con armarios blancos hasta el techo a los dos lados y al fondo.",
+      imagenes: [f("vestidor-blanco.jpg", "Vestidor blanco con armarios hasta el techo")],
+    },
+    {
+      titulo: "Puertas y armarios en roble",
+      slug: "puertas-y-armarios-roble",
+      servicio: "puertas-de-interior",
+      descripcion: "Puertas de interior y armarios de pasillo en roble, a juego en toda la casa.",
+      imagenes: [
+        f("pasillo-armario-roble.jpg", "Pasillo con armario de roble y puertas a juego"),
+        f("armario-roble-pasillo.jpg", "Armario de roble en el pasillo"),
+        f("armario-roble-espejo.jpg", "Armario de roble con puerta de espejo"),
+        f("puerta-roble-entrada.jpg", "Puerta de roble en la entrada"),
+      ],
+    },
+    {
+      titulo: "Puertas lacadas en blanco",
+      slug: "puertas-lacadas-blanco",
+      servicio: "puertas-de-interior",
+      descripcion: "Cambio de las puertas de interior por puertas lacadas en blanco con rayas horizontales.",
+      imagenes: [
+        f("puertas-blancas-pasillo.jpg", "Pasillo con puertas lacadas en blanco"),
+        f("puerta-blanca-lacada.jpg", "Puerta lacada en blanco"),
+        f("puerta-blanca-entrada.jpg", "Puerta blanca junto a la entrada"),
+      ],
+    },
+    {
+      titulo: "Armarios blancos de dormitorio",
+      slug: "armarios-blancos-dormitorio",
+      servicio: "armarios-y-vestidores",
+      descripcion: "Armarios empotrados blancos con puertas correderas y abatibles.",
+      imagenes: [
+        f("armarios-blancos-dormitorio.jpg", "Armarios blancos de dormitorio hasta el techo"),
+        f("armario-empotrado-blanco.jpg", "Armario empotrado blanco de puertas correderas"),
+        f("armario-correderas-blanco.jpg", "Armario blanco de puertas correderas con perfil de aluminio"),
+      ],
+    },
+  ],
+  valoracion: { media: 5, total: 4 },
   resenas: [
+    {
+      autor: "Patricia I.",
+      texto: "Fenomenal, muy rápido con presupuesto, medidas y fecha de montaje. ¡Hicimos un armario empotrado y repetiremos! No dudéis en contar con él",
+      puntuacion: 5,
+      fuente: "google",
+    },
+    {
+      autor: "Carla F.",
+      texto: "Me han montado la cocina de mi casa, el suelo en vinilo y el rodapié. Grandes profesionales, te asesoran en todo momento, muy agradables y buen presupuesto",
+      puntuacion: 5,
+      fuente: "google",
+    },
     {
       autor: "Conchi F.",
       texto:
@@ -54,9 +160,15 @@ export default defineSiteConfig({
       fuente: "google",
     },
   ],
+  empresa: {
+    historia: [],
+    imagenes: [f("bisagra-oculta.jpg", "Bisagra oculta en el canto de una puerta de madera")],
+    equipo: [],
+  },
+  imagenesHero: [f("pasillo-armario-roble.jpg", "Pasillo con armario de roble y puertas de interior a juego")],
   seo: {
     titulo: "JSG Carpintero · Carpintería en Fuenlabrada",
-    descripcion: "Puertas de interior y armarios a medida en Fuenlabrada. Instalación limpia y ajustes perfectos. Llama o escribe por WhatsApp.",
+    descripcion: "Puertas de interior, armarios empotrados y vestidores en Fuenlabrada. Instalación limpia y ajustes perfectos. Llama o escribe por WhatsApp.",
     url: "https://web-jsg-carpintero.vercel.app",
   },
   analitica: { vercel: true },
