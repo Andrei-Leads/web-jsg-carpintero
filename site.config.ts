@@ -1,6 +1,6 @@
 // Demo de JSG Carpintero (Jesús, Fuenlabrada) sobre «Banco de trabajo» (carpinteria-madera-3).
 // Datos de su ficha de Google (10-dic-2026). Jesús dio permiso para usar sus fotos y datos (ysst, 10-dic).
-// PROVISIONALES (ver CLIENTE-REAL.md): nombreLegal, NIF (oculto), email (oculto), WhatsApp = móvil, calle (oculta).
+// PROVISIONALES (ver CLIENTE-REAL.md): nombreLegal, NIF (oculto), email (oculto), calle (oculta).
 import { defineSiteConfig } from "@andrei-leads/core";
 
 export default defineSiteConfig({
@@ -14,7 +14,7 @@ export default defineSiteConfig({
   },
   contacto: {
     telefono: "+34626174408",
-    whatsapp: "+34626174408", // PROVISIONAL: confirmar que usa WhatsApp en este número
+    whatsapp: "+34626174408", // confirmado por ysst (10-dic)
     email: "info@jsgcarpintero.example", // PROVISIONAL (oculto)
     direccion: { calle: "Por confirmar", cp: "28943", ciudad: "Fuenlabrada", provincia: "Madrid" }, // calle PROVISIONAL (oculta)
     coordenadas: { lat: 40.285053, lng: -3.79922 },
